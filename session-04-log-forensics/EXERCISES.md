@@ -160,7 +160,7 @@ every time in your work is corrected UTC.
    ./evtx-query.py --host DC01 --where 'TargetUserName~^j\.pires' --since '2026-03-10 07:00' --until '2026-03-11 04:00'
    ```
    What is different about the ones from WS-FIN-07? Is the RC4 rule's other
-   account (`./sigma-lite.py --rule rc4`) a problem, and how would you tune it?
+   account (`./sigma-lite.py --rule rc4 --max 0`) a problem, and how would you tune it?
 3. Which program on WS-FIN-07 opened the RDP connection, with which options,
    and from which logon session?
 4. On FS01 the Security log was cleared. Show the RDP session anyway: logon,

@@ -86,16 +86,18 @@ class Clock:
             self.jump += t - self.now()
 
 
-# ── clocks that matter (EU baseline; check current CNCS guidance for PT detail)
+# ── clocks that matter (Portuguese regime: RJC, annex to DL 125/2025)
+# The end-of-impact and final-report clocks start when the impact ends, which
+# a tabletop morning never reaches: they are listed without a date.
 def reg_clocks(aware):
-    nis2_notif = aware + timedelta(hours=72)
     return [
         ("Insurer written notice (policy)", aware + timedelta(hours=48)),
-        ("NIS2 early warning (art. 23(4)(a))", aware + timedelta(hours=24)),
-        ("NIS2 incident notification (art. 23(4)(b))", nis2_notif),
-        ("NIS2 final report (art. 23(4)(d), ~1 month after notification)", nis2_notif + timedelta(days=30)),
+        ("CNCS initial notification (RJC art. 42.º n.º 1)", aware + timedelta(hours=24)),
+        ("CNCS update, when necessary (RJC art. 42.º n.º 3)", aware + timedelta(hours=72)),
         ("GDPR art. 33 notification to CNPD", aware + timedelta(hours=72)),
         ("GDPR art. 34 data subjects", None),
+        ("CNCS end of significant impact (RJC art. 43.º)", "24 h after the impact ends"),
+        ("CNCS final report (RJC art. 44.º n.º 1)", "30 working days after the end-of-impact notification"),
     ]
 
 
@@ -320,6 +322,8 @@ class Session:
         for name, dl in reg_clocks(self.aware):
             if dl is None:
                 print(f"   {name:<62} without undue delay")
+            elif isinstance(dl, str):
+                print(f"   {name:<62} {dl}")
             else:
                 left = dl - now
                 print(f"   {name:<62} {iso(dl)}  ({left.total_seconds() / 3600:5.1f} h left)")
@@ -420,9 +424,9 @@ class Session:
         if self.aware:
             L += [f"- **{iso(self.aware)}** — {self.aware_why}", "", "| Clock | Deadline (UTC) |", "|---|---|"]
             for name, dl in reg_clocks(self.aware):
-                L.append(f"| {name} | {iso(dl) if dl else 'without undue delay'} |")
-            L += ["", "*EU baseline (NIS2 art. 23, GDPR arts. 33/34). Check current CNCS guidance for the "
-                      "Portuguese procedure. The insurer clock is the policy's.*"]
+                L.append(f"| {name} | {(dl if isinstance(dl, str) else iso(dl)) if dl else 'without undue delay'} |")
+            L += ["", "*Portuguese regime (RJC, DL 125/2025, via MyCiber) and GDPR arts. 33/34; Session 2 "
+                      "covers them in detail. The insurer clock is the policy's.*"]
         else:
             L += ["- **Not recorded.** Your regulatory clocks never started on paper — they started anyway."]
         L += ["", "## Decisions", "", "| Inject | Arrived | Decided | Min | Owner | Decision |", "|---|---|---|---|---|---|"]

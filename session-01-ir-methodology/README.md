@@ -184,8 +184,9 @@ Output, in `work/tabletop-<team>-<stamp>/`:
 
 - `decisions.csv` — one row per decision, note, deferral and aware moment,
   in scenario time (UTC), with minutes-to-decide;
-- `summary.md` — the aware moment, the regulatory clocks it started (EU
-  baseline: NIS2 art. 23 24 h / 72 h / one month; GDPR art. 33 72 h; art. 34
+- `summary.md` — the aware moment, the regulatory clocks it started (CNCS
+  under the RJC: initial 24 h, update 72 h, end of impact and final report once the
+  impact ends; GDPR art. 33 72 h; art. 34
   without undue delay; insurer 48 h per the policy), the decisions, who owned
   them, injects left without a decision, and destructive actions logged without
   preservation.
@@ -196,10 +197,10 @@ The scribe writes down what was *decided*, not what was *said*. Everyone else
 argues. If the room cannot agree, the incident manager decides — and that is
 also a decision, with an owner.
 
-> The Portuguese procedure for NIS2 notifications (DL 125/2025, Regulamento
-> CNCS n.º 756/2026, the CNCS electronic platform) operationalises the EU
-> baseline. The deadlines in this folder are the EU baseline: check current
-> CNCS guidance before you put a Portuguese deadline in a real playbook.
+> The deadlines in this folder follow the Portuguese regime: the Regime Jurídico
+> da Cibersegurança (annex to DL 125/2025, arts. 40.º–44.º), with notifications
+> to the CNCS on MyCiber (Regulamento CNCS n.º 756/2026). Session 2 goes through
+> them article by article, and compares them with the EU baseline (NIS2 art. 23).
 
 ---
 

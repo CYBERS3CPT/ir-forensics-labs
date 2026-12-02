@@ -15,7 +15,7 @@ All times you write are **UTC**, and every time says **which clock** it came fro
 | # | Exercise | Tools | Time in class | Graded |
 |---|---|---|---|---|
 | 0 | Setup and chain of custody | `check-lab.sh`, `sha256sum` | 5 min | |
-| 1 | The first ten minutes: what do you have, and what can you not see? | `column`, `less` | 15 min | |
+| 1 | The first ten minutes: what do you have, and what can you not see? | `sqlite3`, `less` | 15 min | |
 | 2 | Triage the alert queue | `triage.py` | 35 min | **A** |
 | 3 | How bad is it? A severity matrix for Ceres | `severity.py` | 15 min | **B** |
 | 4 | The playbook Ceres should have had | `playbook.sh` | 30 min + home | **C** |
@@ -212,7 +212,7 @@ Everyone in the room hands in the same two files.
 After the plenary debrief, write `work/reflection.md` (one page, individual):
 
 1. **Your aware moment.** The time your team recorded, and the earliest and
-   latest times you could defend. Why is 07:55 hard to defend? Compute the NIS2
+   latest times you could defend. Why is 07:55 hard to defend? Compute the CNCS
    and GDPR deadlines for your chosen moment.
 2. **Three decisions you would change**, now that you have seen the whole morning.
    For each: the inject, what you decided, what you would decide now, and what
@@ -250,7 +250,7 @@ Everything is individual except the tabletop log, which is shared by the room
 |---|---|---|
 | **A — Triage** | 5 | All 40 decided with checkable reasons (1). The early signals identified in true UTC with the clock stated and the offset evidenced (2). Both benign look-alikes correctly closed with evidence (1). What is missing, and why nobody acted, backed by the evidence (1). |
 | **B — Severity** | 3 | `check` passes (1). Definitions in Ceres terms, unknowns handled explicitly (1). Examples include 08:31 and 10:30 with a reasoned change (or reasoned no-change), and are not all P1 (1). |
-| **C — Playbook** | 7 | `check` passes (1). Containment options with real business costs and evidence impact, including "do nothing" and "pull the power" (2). Decision rights and out-of-hours deputies that would actually work at Ceres (1). Evidence preservation ordered and placed before containment (1). Clocks correct (EU baseline, aware defined, insurer, PT detail flagged) with owners (1). Recovery and closure that reflect Ceres' real backup situation (1). |
+| **C — Playbook** | 7 | `check` passes (1). Containment options with real business costs and evidence impact, including "do nothing" and "pull the power" (2). Decision rights and out-of-hours deputies that would actually work at Ceres (1). Evidence preservation ordered and placed before containment (1). Clocks correct (aware defined; the CNCS notifications under the RJC, GDPR, insurer) with owners (1). Recovery and closure that reflect Ceres' real backup situation (1). |
 | **D — Tabletop + reflection** | 5 | Decision log complete: every inject decided or deferred with an owner, aware moment recorded (2). Reflection: aware moment defended with earliest/latest bounds and computed deadlines (1); three changed decisions with business cost (1); the FS01 dilemma answered with what would be destroyed and the order of operations (1). |
 
 Late submissions lose 2 points per started day. A playbook that passes

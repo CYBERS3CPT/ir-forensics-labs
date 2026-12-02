@@ -19,9 +19,9 @@ chk() {  # chk <command> <apt package> <used in> [optional]
 }
 chk python3  python3        "every session"
 chk jq       jq             "every session"
-chk column   bsdextrautils  "every session (readable CSV)"
+chk column   bsdextrautils  "every session (simple CSVs; not on quoted fields)"
 chk sha256sum coreutils     "every session"
-chk sqlite3  sqlite3        "session 3 (browser history)"
+chk sqlite3  sqlite3        "sessions 1 and 3 (CSV queries, browser history)"
 chk fls      sleuthkit      "session 3 (go further)" optional
 chk tshark   tshark         "session 3"
 chk capinfos tshark         "session 3"

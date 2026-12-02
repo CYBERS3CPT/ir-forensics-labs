@@ -129,9 +129,10 @@ cat <<PB
 | Audience | Trigger | Deadline (from aware) | Owner | Channel |
 |---|---|---|---|---|
 | Executive | P1 declared | ____ | ____ | ____ |
-| CNCS — NIS2 early warning | significant incident | 24 h (EU baseline, art. 23) — check current CNCS guidance | ____ | ____ |
-| CNCS — NIS2 incident notification | significant incident | 72 h — check current CNCS guidance | ____ | ____ |
-| CNCS — NIS2 final report | | one month after the notification (EU baseline) | ____ | ____ |
+| CNCS — initial notification (RJC art. 42.º/1) | significant incident | 24 h | ____ | MyCiber |
+| CNCS — update (RJC art. 42.º/3) | when necessary | 72 h | ____ | MyCiber |
+| CNCS — end of significant impact (RJC art. 43.º) | impact ends | 24 h after it ends | ____ | MyCiber |
+| CNCS — final report (RJC art. 44.º/1) | | 30 working days after the end-of-impact notification | ____ | MyCiber |
 | CNPD — GDPR art. 33 | personal data breach | 72 h | ____ | ____ |
 | Data subjects — GDPR art. 34 | high risk to individuals | without undue delay | ____ | ____ |
 | Insurer | ____ | ____ | ____ | ____ |
@@ -196,15 +197,15 @@ cmd_check() {
   q '^#+ .*decision'                 "decision rights section"           "who may stop production, and who deputises"
   q 'out of hours|03h00|deputy|deputis' "out-of-hours authority"         "the decision you need at 03h00 is the one nobody is awake to make"
   q '^#+ .*triage'                   "triage section"                    "the first hour, step by step"
-  # The template mentions "aware" in passing; only a definition line counts.
-  q 'aware moment'                   "'aware' moment defined"            "the regulatory clocks start at aware, not at confirmed: say in words what makes Ceres aware"
+  # The template's "Aware moment" line ends in ____ until someone fills it in.
+  q 'aware moment.*[^_[:space:]][[:space:]]*$'                  "'aware' moment defined"            "the regulatory clocks start at aware, not at confirmed: say in words what makes Ceres aware"
   q '^#+ .*contain'                  "containment section"               "this is the section that makes it a playbook"
   q '^#+ .*(evidence|preserv)'       "evidence preservation section"     "containment destroys what you will need later"
   q '^#+ .*eradicat'                 "eradication section"               "removing persistence and credentials, with proof"
   q '^#+ .*recover'                  "recovery section"                  "restore from what, in which order, validated how"
   q '^#+ .*(communic|clock)'         "communication and clocks section"  "every audience with a deadline and an owner"
-  q '24 ?h'                          "NIS2 24 h early warning"           "Directive (EU) 2022/2555 art. 23(4)(a)"
-  q '72 ?h'                          "72 h (NIS2 notification / GDPR art. 33)" "both run from aware"
+  q '24 ?h'                          "CNCS 24 h initial notification"    "RJC (DL 125/2025) art. 42.º n.º 1"
+  q '72 ?h'                          "72 h (CNCS update / GDPR art. 33)" "both run from aware"
   q 'insur'                          "insurer notification"              "most cyber policies have their own clock and their own rules"
   q '^#+ .*closure'                  "closure criteria section"          "'it stopped' is not a criterion"
   q '^#+ .*lesson'                   "lessons learned section"           "actions with owners and dates, or it did not happen"
